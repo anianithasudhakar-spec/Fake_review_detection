@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bulk Analysis – Fake Review Detector</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a class="nav-brand" href="/">
+      <span class="brand-icon">🔍</span>
+      <span>FakeReview<strong>Detector</strong></span>
+    </a>
+    <button class="nav-toggle" id="navToggle">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="/analyze">Analyze</a></li>
+      <li><a href="/bulk" class="active">Bulk</a></li>
+      <li><a href="/history">History</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="page-main">
+  <div class="container">
+    <div class="page-header">
+      <h1>📂 Bulk Analysis</h1>
+      <p>Upload a CSV or TXT file containing reviews and analyze them all at once.</p>
+    </div>
+
+    {% if not model_ready %}
+    <div class="alert alert-warning">
+      ⚠️ Model not found. Run <code>python train_model.py</code> first.
+    </div>
+    {% endif %}
+
+    <!-- UPLOAD CARD -->
+    <div class="card upload-card">
+      <div class="upload-zone" id="uploadZone">
+        <div class="upload-icon">📁</div>
+        <p class="upload-title">Drag & drop your file here</p>
+        <p class="upload-hint">Supports <strong>.csv</strong> (with a <code>review</code> column) or <strong>.txt</strong> (one review per line)</p>
+        <p class="upload-hint">Maximum 500 reviews · 10 MB file size</p>
+        <label class="btn btn-outline upload-btn" for="fileInput">Choose File</label>
+        <input type="file" id="fileInput" accept=".csv,.txt" style="display:none"/>
+      </div>
+
+      <div class="file-info" id="fileInfo" style="display:none">
+        <div class="file-info-icon">📄</div>
+        <div class="file-info-details">
+          <div class="file-name" id="fileName"></div>
+          <div class="file-size" id="fileSize"></div>
+        </div>
+        <button class="btn-remove" id="removeFile" title="Remove file">✕</button>
+      </div>
+
+      <div class="upload-actions">
+        <button class="btn btn-primary" id="analyzeAllBtn" disabled>
+          <span class="btn-text">⚡ Analyze All</span>
+          <span class="btn-loading" style="display:none">⏳ Processing…</span>
+        </button>
+      </div>
+
+      <div class="validation-msg" id="bulkValidation"></div>
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading-overlay" id="bulkLoading" style="display:none">
+      <div class="spinner"></div>
+      <p>Analyzing reviews… please wait.</p>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="card summary-card" id="summaryCard" style="display:none">
+      <h2 class="card-title">📊 Summary</h2>
+      <div class="summary-stats">
+        <div class="summary-stat">
+          <div class="stat-value" id="sumTotal">0</div>
+          <div class="stat-label">Total Reviews</div>
+        </div>
+        <div class="summary-stat genuine">
+          <div class="stat-value" id="sumGenuine">0</div>
+          <div class="stat-label">Genuine</div>
+        </div>
+        <div class="summary-stat fake">
+          <div class="stat-value" id="sumFake">0</div>
+          <div class="stat-label">Fake</div>
+        </div>
+      </div>
+
+      <div class="summary-bar-wrap">
+        <div class="summary-bar-label">
+          <span class="genuine-label" id="barGenuinePct">0% Genuine</span>
+          <span class="fake-label"    id="barFakePct">0% Fake</span>
+        </div>
+        <div class="summary-progress">
+          <div class="summary-progress-genuine" id="summaryBarGenuine"></div>
+          <div class="summary-progress-fake"    id="summaryBarFake"></div>
+        </div>
+      </div>
+
+      <div class="download-row">
+        <button class="btn btn-outline" id="downloadBtn">⬇️ Download Results (CSV)</button>
+      </div>
+    </div>
+
+    <!-- RESULTS TABLE -->
+    <div class="card table-card" id="tableCard" style="display:none">
+      <h2 class="card-title">📋 Results</h2>
+      <div class="table-responsive">
+        <table class="results-table" id="resultsTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Review Preview</th>
+              <th>Verdict</th>
+              <th>Confidence</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-brand">🔍 FakeReviewDetector</div>
+    <div class="footer-links">
+      <a href="#">Contact</a>
+      <a href="#">GitHub</a>
+      <a href="#">Team</a>
+    </div>
+    <p class="footer-copy">© 2024 FakeReviewDetector. Built with Flask, scikit-learn &amp; ❤️</p>
+  </div>
+</footer>
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/bulk.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fake Review Detector</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a class="nav-brand" href="/">
+      <span class="brand-icon">🔍</span>
+      <span>FakeReview<strong>Detector</strong></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/" class="active">Home</a></li>
+      <li><a href="/analyze">Analyze</a></li>
+      <li><a href="/bulk">Bulk</a></li>
+      <li><a href="/history">History</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🤖 AI-Powered Analysis</div>
+    <h1 class="hero-title">Know if a review is real,<br/><span class="gradient-text">and why.</span></h1>
+    <p class="hero-subtitle">AI-powered text analysis to spot fake reviews — instantly and transparently.<br/>Understand exactly why a review was flagged.</p>
+    <div class="hero-actions">
+      <a href="/analyze" class="btn btn-primary btn-lg">
+        <span>🚀</span> Try it now
+      </a>
+      <a href="/bulk" class="btn btn-outline btn-lg">
+        <span>📂</span> Upload CSV
+      </a>
+    </div>
+    {% if not model_ready %}
+    <div class="alert alert-warning mt-4">
+      ⚠️ Model not loaded. Run <code>python train_model.py</code> to train the model first.
+    </div>
+    {% endif %}
+  </div>
+  <div class="hero-visual">
+    <div class="demo-card">
+      <div class="demo-review">"This is ABSOLUTELY the BEST product EVER!! Must buy must buy!! Amazing amazing amazing 100% recommend!!!"</div>
+      <div class="demo-verdict fake">
+        <span class="verdict-dot"></span>
+        <strong>FAKE</strong>
+        <span class="confidence-badge">92% confidence</span>
+      </div>
+      <ul class="demo-reasons">
+        <li>🚩 Exaggerated promotional language</li>
+        <li>🚩 High ALL-CAPS ratio (28%)</li>
+        <li>🚩 Words repeated 3+ times</li>
+        <li>🚩 Extreme positive sentiment</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section class="features-section">
+  <div class="container">
+    <h2 class="section-title">Why choose our detector?</h2>
+    <p class="section-subtitle">Built on machine learning and linguistic analysis for transparent, explainable results.</p>
+    <div class="feature-cards">
+      <div class="feature-card">
+        <div class="feature-icon">💡</div>
+        <h3>Explainable</h3>
+        <p>See exactly <em>why</em> a review was flagged — from suspicious word patterns to repetition and exaggeration. No black-box decisions.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Fast</h3>
+        <p>Get results in under a second. Analyze hundreds of reviews at once with our bulk upload feature. Powered by optimized ML pipelines.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <h3>Multi-domain</h3>
+        <p>Works across product reviews, hotel ratings, restaurant feedback, and more. Category-aware analysis for better accuracy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="how-section">
+  <div class="container">
+    <h2 class="section-title">How it works</h2>
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Text Cleaning</h4>
+        <p>Removes URLs, punctuation & stop-words. Lemmatizes tokens for normalisation.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Feature Extraction</h4>
+        <p>TF-IDF (uni+bigrams) + 9 linguistic cues: sentiment, caps ratio, repetition, promo-phrases…</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>ML Classification</h4>
+        <p>Logistic Regression trained on labeled data outputs Genuine / Fake probability.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Explanation</h4>
+        <p>Top model coefficients + rule-based cues produce the highlighted words & reasons list.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS STRIP ── -->
+<section class="stats-strip">
+  <div class="container">
+    <div class="stats-row" id="heroStats">
+      <div class="stat-item">
+        <div class="stat-num" id="statTotal">—</div>
+        <div class="stat-label">Reviews Analyzed</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="statFakePct">—</div>
+        <div class="stat-label">Fake Reviews Found</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="statConf">—</div>
+        <div class="stat-label">Avg. Confidence</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-brand">🔍 FakeReviewDetector</div>
+    <div class="footer-links">
+      <a href="#">Contact</a>
+      <a href="#">GitHub</a>
+      <a href="#">Team</a>
+    </div>
+    <p class="footer-copy">© 2024 FakeReviewDetector. Built with Flask, scikit-learn &amp; ❤️</p>
+  </div>
+</footer>
+
+<script src="/static/js/main.js"></script>
+<script>
+  // Load live stats into hero strip
+  fetch("/api/stats").then(r => r.json()).then(d => {
+    document.getElementById("statTotal").textContent   = d.total || "0";
+    document.getElementById("statFakePct").textContent = (d.fake_pct || 0) + "%";
+    document.getElementById("statConf").textContent    = (d.avg_confidence || 0) + "%";
+  }).catch(() => {});
+</script>
+</body>
+</html>

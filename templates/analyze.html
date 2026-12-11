@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Analyze Review – Fake Review Detector</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a class="nav-brand" href="/">
+      <span class="brand-icon">🔍</span>
+      <span>FakeReview<strong>Detector</strong></span>
+    </a>
+    <button class="nav-toggle" id="navToggle">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="/analyze" class="active">Analyze</a></li>
+      <li><a href="/bulk">Bulk</a></li>
+      <li><a href="/history">History</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="page-main">
+  <div class="container">
+    <div class="page-header">
+      <h1>🔍 Analyze a Review</h1>
+      <p>Paste any review below and get an instant AI verdict with explanation.</p>
+    </div>
+
+    {% if not model_ready %}
+    <div class="alert alert-warning">
+      ⚠️ Model not found. Run <code>python train_model.py</code> first.
+    </div>
+    {% endif %}
+
+    <!-- INPUT CARD -->
+    <div class="card analyze-card">
+      <div class="analyze-controls">
+        <div class="control-group">
+          <label for="category">Category</label>
+          <select id="category" class="form-select">
+            <option value="product">🛍️ Product</option>
+            <option value="hotel">🏨 Hotel</option>
+            <option value="food">🍽️ Food & Restaurant</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="language">Language</label>
+          <select id="language" class="form-select">
+            <option value="en">🇬🇧 English</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="textarea-wrapper">
+        <textarea id="reviewText"
+          class="review-input"
+          placeholder="Paste your review here...&#10;&#10;Example: This is ABSOLUTELY the BEST product I have ever bought!! Must buy must buy!!"
+          rows="7"
+          maxlength="5000"></textarea>
+        <div class="char-counter"><span id="charCount">0</span> / 5000</div>
+      </div>
+
+      <div class="analyze-actions">
+        <button class="btn btn-outline" id="clearBtn">🗑️ Clear</button>
+        <button class="btn btn-primary" id="analyzeBtn" {% if not model_ready %}disabled{% endif %}>
+          <span class="btn-text">🔍 Analyze</span>
+          <span class="btn-loading" style="display:none">⏳ Analyzing…</span>
+        </button>
+      </div>
+
+      <div class="validation-msg" id="validationMsg"></div>
+    </div>
+
+    <!-- LOADING STATE -->
+    <div class="loading-overlay" id="loadingState" style="display:none">
+      <div class="spinner"></div>
+      <p>Analyzing review…</p>
+    </div>
+
+    <!-- RESULT CARD -->
+    <div class="card result-card" id="resultCard" style="display:none">
+
+      <div class="result-header">
+        <div class="verdict-display" id="verdictDisplay">
+          <div class="verdict-icon" id="verdictIcon"></div>
+          <div class="verdict-label" id="verdictLabel"></div>
+        </div>
+        <div class="confidence-info">
+          <div class="confidence-label">Confidence</div>
+          <div class="confidence-value" id="confidenceValue"></div>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" id="confidenceBar"></div>
+          </div>
+          <div class="prob-row">
+            <span class="prob-genuine" id="probGenuine"></span>
+            <span class="prob-fake" id="probFake"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Highlighted review text -->
+      <div class="result-section">
+        <h3 class="section-heading">📝 Review Text</h3>
+        <div class="review-highlighted" id="reviewHighlighted"></div>
+      </div>
+
+      <!-- Why flagged -->
+      <div class="result-section" id="flagSection">
+        <h3 class="section-heading">🚩 Why Flagged</h3>
+        <ul class="reasons-list" id="reasonsList"></ul>
+      </div>
+
+      <!-- Suspicious words -->
+      <div class="result-section" id="suspiciousSection">
+        <h3 class="section-heading">🔴 Suspicious Words / Phrases</h3>
+        <div class="suspicious-tags" id="suspiciousTags"></div>
+      </div>
+
+    </div><!-- /resultCard -->
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-brand">🔍 FakeReviewDetector</div>
+    <div class="footer-links">
+      <a href="#">Contact</a>
+      <a href="#">GitHub</a>
+      <a href="#">Team</a>
+    </div>
+    <p class="footer-copy">© 2024 FakeReviewDetector. Built with Flask, scikit-learn &amp; ❤️</p>
+  </div>
+</footer>
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/analyze.js"></script>
+</body>
+</html>

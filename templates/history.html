@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>History – Fake Review Detector</title>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <a class="nav-brand" href="/">
+      <span class="brand-icon">🔍</span>
+      <span>FakeReview<strong>Detector</strong></span>
+    </a>
+    <button class="nav-toggle" id="navToggle">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="/analyze">Analyze</a></li>
+      <li><a href="/bulk">Bulk</a></li>
+      <li><a href="/history" class="active">History</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="page-main">
+  <div class="container">
+    <div class="page-header">
+      <h1>📊 Dashboard &amp; History</h1>
+      <p>All past analyses, aggregate statistics, and trend data.</p>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="dashboard-stats">
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon">🔍</div>
+        <div class="dash-stat-body">
+          <div class="dash-stat-value" id="dTotal">—</div>
+          <div class="dash-stat-label">Reviews Checked</div>
+        </div>
+      </div>
+      <div class="dash-stat-card fake-card">
+        <div class="dash-stat-icon">🚩</div>
+        <div class="dash-stat-body">
+          <div class="dash-stat-value" id="dFakePct">—</div>
+          <div class="dash-stat-label">% Fake Found</div>
+        </div>
+      </div>
+      <div class="dash-stat-card genuine-card">
+        <div class="dash-stat-icon">✅</div>
+        <div class="dash-stat-body">
+          <div class="dash-stat-value" id="dGenuinePct">—</div>
+          <div class="dash-stat-label">% Genuine</div>
+        </div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon">🎯</div>
+        <div class="dash-stat-body">
+          <div class="dash-stat-value" id="dAvgConf">—</div>
+          <div class="dash-stat-label">Avg. Confidence</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-grid">
+      <!-- PIE CHART -->
+      <div class="card chart-card">
+        <h2 class="card-title">🥧 Fake vs Genuine</h2>
+        <div class="chart-container">
+          <canvas id="pieChart"></canvas>
+        </div>
+        <div class="chart-legend">
+          <span class="legend-dot genuine-dot"></span> Genuine
+          <span class="legend-dot fake-dot ml-2"></span> Fake
+        </div>
+      </div>
+
+      <!-- TOP REASONS -->
+      <div class="card reasons-card">
+        <h2 class="card-title">🔝 Top Reasons Flagged</h2>
+        <div id="topReasonsList" class="top-reasons">
+          <div class="empty-state">No data yet. Analyze some reviews first!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECENT HISTORY TABLE -->
+    <div class="card table-card">
+      <div class="card-header-row">
+        <h2 class="card-title">🕒 Recent Checks</h2>
+        <div class="filter-row">
+          <select id="filterVerdict" class="form-select form-select-sm">
+            <option value="">All verdicts</option>
+            <option value="Fake">Fake only</option>
+            <option value="Genuine">Genuine only</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="results-table" id="historyTable">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Review Preview</th>
+              <th>Category</th>
+              <th>Verdict</th>
+              <th>Confidence</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr><td colspan="6" class="empty-state">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-brand">🔍 FakeReviewDetector</div>
+    <div class="footer-links">
+      <a href="#">Contact</a>
+      <a href="#">GitHub</a>
+      <a href="#">Team</a>
+    </div>
+    <p class="footer-copy">© 2024 FakeReviewDetector. Built with Flask, scikit-learn &amp; ❤️</p>
+  </div>
+</footer>
+
+<script src="/static/js/main.js"></script>
+<script src="/static/js/history.js"></script>
+</body>
+</html>
